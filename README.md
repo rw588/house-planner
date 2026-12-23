@@ -4,7 +4,7 @@ A to-scale house planner that runs entirely in the browser.
 
 Site: https://rw588.github.io/house-planner/
 
-- **Planner:** arrange furniture in 2D or 3D, open up walls, add stud walls, and design a kitchen with live checks on gaps and worktop.
+- **Planner:** arrange furniture in 2D or 3D, with a 1.8m tall person for scale, open up walls, add stud walls, and design a kitchen with live checks on gaps and worktop.
 - **Sunlight:** see which rooms get direct sun before work, after work and at weekends, by date and through the year.
 - **Compare plans:** upload floor plan pictures and view them at the same scale, with price, area and sunlight side by side.
 
