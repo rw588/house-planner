@@ -52,7 +52,7 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:va
 @media(min-width:901px){.stage{position:sticky;top:12px}}@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}#plan,#three{height:min(74vh,800px)}}
 </style>
 <div class="bar">
-<div role="group" aria-label="Layout"><button id="lA" data-l="A">Lounge at front</button><button id="lB" data-l="B">Bedroom at front</button><button id="lC" data-l="C">New kitchen</button></div>
+<div role="group" aria-label="Layout"><button id="lA" data-l="A">Lounge at front</button><button id="lB" data-l="B">Bedroom at front</button><button id="lC" data-l="C">New kitchen</button><button id="lD" data-l="D" hidden></button><button id="lE" data-l="E" hidden></button></div>
 <div role="group" aria-label="View"><button id="v2" data-v="2">2D plan</button><button id="v3" data-v="3">3D view</button></div>
 <div role="group" aria-label="Floor"><button id="fk" data-f="k">Kitchen</button><button id="fg" data-f="g">Ground</button><button id="ff" data-f="f">First</button><button id="fb" data-f="b">Both</button></div>
 <div><button id="undo">Undo</button><button id="reset">Reset layout</button><button id="code">Move to another device</button></div>
@@ -122,6 +122,7 @@ input[type=range]{accent-color:var(--acc);padding:0!important}
 const HOUSE=new URLSearchParams(location.search).get('house')!=='saxon-way'?null:(()=>{
 const K=.923,st=(x,y,l,v=0)=>['stud',x,y,v,l/K,10/K];
 const upR=[['double',1710,640,1],['side',1858,601,1],['side',1858,777,1],['drawers',1765,837,2],['double',1479,966,3],['side',1479,1103,3],['drawers',1401,1091,3],['book',1690,893,0]];
+const bed1=[['king',1063,700,3],['side',1063,661,3],['side',1063,851,3],['ward',1331,900,1],['drawers',1063,960,3],['arm',1300,625,1]],bikes=[['bike',246,224,0],['bike',246,287,0],['book',239,423,2]];
 const L={
 A:[...upR,['king',1063,700,3],['side',1063,661,3],['side',1063,851,3],['ward',1331,900,1],['drawers',1063,960,3],['arm',1300,625,1],
 ['bike',120,650,0],['bike',120,715,0],['book',95,800,3],['book',95,880,3],
@@ -141,7 +142,24 @@ st(1063,1000,323),['slide',1240,998.5,0,76],['shower',1063,1019,3,150,90],['wc',
 st(95,870,214),st(309,870,296,1),st(319,930,100),st(319,1070,100),
 ['opening',418,1084,1,82,16/K],['slide',307.5,1088,1,76],['slide',334,1068.5,0,70],['wc',352,940,0],['basin',391.3,1010,1],
 ['sofabed',97,881,0],['desk',99,1096.7,2],['ochair',152,1046,0],['book',283,975,1],
-['person',538,690,2]]};
+['person',538,690,2]],
+D:[...upR,...bed1,...bikes,
+st(517,570,146,1),st(433,706,84),['slide',442,704.5,0,70],['wc',458,570,0],['basin',433,648,3,40,25],
+['usink',527,570,0],['stack',578,570,0],['larder',594.6,791.6,2],['larder',539.2,791.6,2],['larder',483.8,791.6,2],
+['dishw',664,712,3],['sink',664,767.4,3],['cnr',664,841.2,3,121],
+['pans',858.6,570,1,100],['hob',858.6,662.3,1],['hood',867.8,662.3,1],['pans',858.6,717.7,1,100],['oven',858.6,810,1],['larder',858.6,865.4,1],['fridge',854,920.8,1],
+['dining',686,1040,0,160,90],['chair',711,1010,0],['chair',768,1010,0],['chair',711,1107,2],['chair',768,1107,2],['chair',655,1061,3],['chair',819,1061,1],
+['door',419.5,1086,1,76],['tv',95,792,3],['rug',150,765,1],['coffee',190,811,1],['sofa3',336,757,1],['arm',250,640,0],['plant',382,615,0],['desk',99,1096.7,2],['ochair',152,1046,0],['book',95,950,3],['book',95,690,3],
+['person',785,760,2]],
+E:[...upR,...bed1,...bikes,
+st(559,570,146,1),st(569,706,81),['slide',572,704.5,0,70],['wc',592,570,0],['basin',627,645,1,40,25],
+['larder',433,570,0,40],['usink',470,570,0],['stack',433,787,2],['larder',488.4,791.6,2],['larder',543.8,791.6,2],['larder',599.2,791.6,2,55],
+['cnr',95,611,0,60],['sink',150.4,611,0],['dishw',224.2,611,0],['base',279.6,611,0],
+['pans',95,666.4,3,100],['hob',95,758.7,3],['hood',95,758.7,3],['pans',95,814.1,3,100],['fridge',95,906.4,3],['oven',95,961.8,3],
+['isl',243,759,1,200,90],['stool',328,790,1],['stool',328,870,1],
+['slide',419.5,1088,1,76],['dining',188,1043,0,160,90],['chair',213,1013,0],['chair',270,1013,0],['chair',213,1110,2],['chair',270,1110,2],['chair',157,1064,3],
+['rug',702,757,1],['tv',664,782,3],['coffee',740,804,1],['sofa3',831,750,1],['arm',836,600,1],['plant',874,690,0],['bench',656,1133.5,2],['book',888,975,1],['book',888,1055,1],
+['person',196,720,3]]};
 const D=[[433,639,433,708,502,639],[664,703,664,634,733,703],[576,1041,576,1110,645,1041],[553,1190,480,1190,553,1116],[391,1188,315,1188,391,1107],[331,463,398,463,331,532],[433,469,433,538,398,524],[724,556,790,556,724,490],[856,556,790,556,856,490],
 [1386,812,1386,745,1317,812],[1472,722,1525,722,1472,667],[1613,742,1613,810,1682,742],[1566,893,1498,893,1566,962]];
 const W=[[419,570,14,69],[419,708,14,153],[419,861,14,314],[239,597,180,14],[433,847,231,14],[650,570,14,64],[650,703,14,144],
@@ -153,23 +171,28 @@ const W=[[419,570,14,69],[419,708,14,153],[419,861,14,314],[239,597,180,14],[433
 const G=[[475,541,115,29],[720,541,138,29,1],[104,583,93,28],[419,287,28,93],[623,1175,231,28],[1109,583,110,28],[1461,541,64,15],[1683,541,100,15],[1118,1166,148,28],[1678,1175,181,28]];
 const f0=[[210,190,237,421,'#e6e1dc'],[67,583,366,611,'#d9d5d1'],[419,541,523,662,'#ecd2ad'],[433,570,217,277,'#f1dfc2'],[433,861,129,342,'#dcc3a2'],[1034,583,352,611,'#ecd2ad'],[1386,541,524,662,'#ecd2ad'],[1401,556,198,166,'#cfe6ea'],[1401,736,184,143,'#dcc3a2']];
 return{id:'saxon-way',name:'Saxon Way',K,L,D,W,G,nk:6,
-F:{A:f0,C:[f0[0],[239,463,180,148,'#cfe6ea'],[67,597,366,597,'#ecd2ad'],[95,611,338,259,'#f1dfc2'],[309,870,124,60,'#f1dfc2'],[319,940,100,130,'#cfe6ea'],[319,1080,114,86,'#dcc3a2'],...f0.slice(2),[1063,1010,323,156,'#cfe6ea']]},
+F:{A:f0,C:[f0[0],[239,463,180,148,'#cfe6ea'],[67,597,366,597,'#ecd2ad'],[95,611,338,259,'#f1dfc2'],[309,870,124,60,'#f1dfc2'],[319,940,100,130,'#cfe6ea'],[319,1080,114,86,'#dcc3a2'],...f0.slice(2),[1063,1010,323,156,'#cfe6ea']],D:[f0[0],[67,583,366,611,'#ecd2ad'],[239,583,180,14,'#e6e1dc'],f0[2],[433,570,231,277,'#cfe6ea'],[664,570,250,605,'#f1dfc2'],[576,953,88,222,'#f1dfc2'],...f0.slice(4)],E:[f0[0],[67,583,366,611,'#f1dfc2'],[239,583,180,14,'#e6e1dc'],f0[2],[433,570,217,277,'#cfe6ea'],...f0.slice(4)]},
 // only in one layout: walls, windows, doors that go, fittings that go
-only:{A:{w:[[104,1177,199,7]],g:[],d:[],x:[]},C:{w:[[104,1166,26,28],[277,1166,26,28],[312,1166,84,28]],g:[[130,1166,147,28]],d:[4],x:[6]}},
-dx:{A:{fit:1,nod:[]},B:{fit:1,nod:[]},C:{fit:0,nod:[0]}},
+only:{A:{w:[[104,1177,199,7]],g:[],d:[],x:[]},C:{w:[[104,1166,26,28],[277,1166,26,28],[312,1166,84,28]],g:[[130,1166,147,28]],d:[4],x:[6]},D:{w:[[104,1166,26,28],[277,1166,26,28],[312,1166,84,28],[419,639,14,69]],g:[[130,1166,147,28]],d:[0,4],x:[6]},E:{w:[[104,1166,26,28],[277,1166,26,28],[312,1166,84,28],[650,634,14,69]],g:[[130,1166,147,28]],d:[1,4],x:[6]}},
+dx:{A:{fit:1,nod:[]},B:{fit:1,nod:[]},C:{fit:0,nod:[0]},D:{fit:0,nod:[]},E:{fit:0,nod:[]}},
 X:[[433,570,63,55,91,'#8fa3a6',''],[496,570,76,55,91,'#b9c6c8','Sink'],[572,570,22,55,91,'#8fa3a6',''],[594,570,56,55,91,'#5f6c70','Hob'],[433,791,217,56,91,'#8fa3a6',''],[595,708,55,83,91,'#8fa3a6',''],[664,759,37,171,110,'#b98f7a',''],
 [1401,556,64,166,55,'#f4f7f8','Bath'],[1479,556,56,41,85,'#f4f7f8',''],[1548,556,38,60,42,'#f4f7f8',''],[1546,660,51,64,200,'#d8cfc4','Tank'],[1613,556,58,132,215,'#d8cfc4',''],[1838,893,57,170,215,'#d8cfc4','']],
 BS:[...G,[104,1166,292,28],[433,861,68,175],[1401,833,64,240]],
 stairs:[[433,861,68,175],[1401,833,64,240]],
 R:[['Hall',500,1090],['Bathroom',1500,640],['Landing',1525,800],['Bedroom 2',1735,612],['Bedroom 3',1740,1080]],
 NAMES:{A:[['Outbuilding',329,330],['Lobby',290,560],['Garage',257,1010],['Kitchen',520,705],['Living and dining',760,735],['Bedroom 1',1224,950]],B:[],
-C:[['Bike store',329,400],['Utility',350,585],['Dining',205,650],['Kitchen',545,670],['WC',342,1050],['Study',205,1010],['Living room',765,1030],['Bedroom 1',1190,650],['En-suite',1210,1060]]},
-VB:{g:[50,175,910,1045],f:[1020,525,905,695],b:[50,175,1875,1045],k:[60,450,640,500]},KB:[660,460,945],KD:[0,1],
+C:[['Bike store',329,400],['Utility',350,585],['Dining',205,650],['Kitchen',545,670],['WC',342,1050],['Study',205,1010],['Living room',765,1030],['Bedroom 1',1190,650],['En-suite',1210,1060]],
+D:[['Bike store',329,400],['Lobby',290,560],['Living room',235,1000],['WC',475,690],['Store',590,690],['Kitchen',788,620],['Dining',865,1150],['Bedroom 1',1224,950]],
+E:[['Bike store',329,400],['Lobby',290,560],['Kitchen',215,705],['Dining',365,1035],['WC',588,690],['Store',530,745],['Living room',765,1030],['Bedroom 1',1224,950]]},
+VB:{g:[50,175,910,1045],f:[1020,525,905,695],b:[50,175,1875,1045],k:[60,450,640,500]},kv:{A:{kb:[0,660,460,945],vb:[60,450,640,500],bar:[470,935],k:[250,840],w:[300,750]},
+D:{kb:[433,1000,560,1200],vb:[405,520,550,700],bar:[470,1155],k:[790,1000],w:[600,740]},E:{kb:[90,664,560,1200],vb:[55,530,640,690],bar:[470,1155],k:[385,1000],w:[540,750]}},KD:[0,1],
 WI:{0:['Wall between kitchen and garage',1],1:['Wall between kitchen and garage',1],2:['Wall between hall and garage',1],3:['Back wall of the garage',2],4:['Wall between kitchen and stairs',3],5:['Wall between kitchen and living room',1],6:['Wall between kitchen and living room',1]},
-bar:[470,935],at:{f:[1200,900],g:[740,1050],k:[250,840],w:[300,750]},o3:[988,700,1080],
-btn:{A:'As it is now',C:'Better use'},
+at:{f:[1200,900],g:[740,1050]},o3:[988,700,1080],
+btn:{A:'As it is now',C:'1: Open plan',D:'2: Kitchen in the lounge',E:'3: Garage kitchen'},
 SAY:{A:'The house as the agent drew it. The garage takes up 21m² on the ground floor, the kitchen has no room for a table, and there’s one bathroom for three bedrooms.',
-C:'The garage becomes living space. Its back half joins the kitchen as one 6m wide kitchen and dining room, and its front half becomes a study and a toilet off the hall. Upstairs, the largest bedroom gets an en-suite.'},
+C:'The garage becomes living space. Its back half joins the kitchen as one 6m wide kitchen and dining room, and its front half becomes a study and a toilet off the hall. Upstairs, the largest bedroom gets an en-suite. This is the most building work of the three.',
+D:'The kitchen moves into the lounge, with 7m of units and the garden doors at one end. The old kitchen becomes a store and a toilet, and the garage becomes the living room. No walls come out.',
+E:'The whole garage becomes one 21m² kitchen with an island and a dining table. The old kitchen becomes a store and a toilet, and the lounge stays where it is. No walls come out.'},
 NOTE:{A:[['What doesn’t work','You reach the kitchen only through the living room or the garage. The dining table takes the end of the living room by the garden doors, and there’s no toilet downstairs.'],
 ['What’s worth keeping','The back faces roughly south, so the kitchen, the garden doors and two of the bedrooms get the sun. The stairs, bathroom and outside walls can all stay where they are.'],
 ['Furniture','The furniture here is a guess at how the rooms might be used now. Drag it around to try your own.']],
@@ -178,10 +201,24 @@ C:[['Kitchen and dining','A 2.4m opening joins the two rooms. The sink stays und
 ['Utility and bikes','The back lobby takes a stacked washer and dryer and a sink, with its own door to the garden. The outbuilding holds the bikes. You’d wheel them in from the garden, so check there’s a way round.'],
 ['Living room','With the table gone, the whole 6.6m is for sitting. The TV replaces the fire surround, which you could keep if you put the TV elsewhere.'],
 ['Bedroom 1','Still 4.2 × 3.5m after a 1.7m deep en-suite. The en-suite sits above the new downstairs toilet, so they could share one new waste pipe.'],
-['Before you commit','The kitchen opening is probably in a load-bearing wall, so it needs an engineer and a beam. Converting a garage needs building control approval. Check with the council whether it needs planning permission too, and what losing the parking space means.']]},
+['Toilet waste','This is the weak point. Both new toilets are at the front, but the existing waste pipe is probably at the back, by the bathroom. They’d need a new drain, possibly under the floor, or a pumped macerator. Options 2 and 3 avoid this.'],
+['Before you commit','The kitchen opening is probably in a load-bearing wall, so it needs an engineer and a beam. Converting a garage needs building control approval. Check with the council whether it needs planning permission too, and what losing the parking space means.']],
+D:[['Kitchen','Two runs of units face each other with 1.5m between them. The sink backs onto the old kitchen, so its waste pipe can go through the wall to the old one. There’s a table for six by the front window.'],
+['Store and toilet','The old kitchen holds tall cupboards, a stacked washer and dryer and a sink where the plumbing already is. You reach the toilet through it.'],
+['Toilet waste','The toilet backs onto the rear wall, a metre or so along from the bathroom above, so a full-size waste pipe can go straight out through the wall and join the existing one. The plan doesn’t show the pipe or the drains: look for the soil pipe and a manhole outside the back wall.'],
+['Living room','The garage takes the sofa, TV and your 175cm desk under a new front window. It gets less sun than the lounge does now, because the outbuilding shades its back window.'],
+['Building work','No walls come out. The jobs are one new 76cm doorway from the hall, blocking the garage door with a wall and window, two light partitions for the toilet, blocking the door between the old kitchen and garage, taking out the fire surround, and insulating the garage. The hall wall is probably load-bearing, so the doorway needs a lintel and an engineer’s check. Converting a garage needs building control approval, and maybe planning permission.'],
+['Toilet window','One toilet partition meets the old kitchen window near its middle, so the toilet and store share it. Fit it to a window bar if there’s one there, or change that window.']],
+E:[['Kitchen','A 200 × 90cm island has about 1m of space around it, with an L of units along the back and side. The sink goes under the back window, and its waste pipe runs about 3m behind the units to the old kitchen’s.'],
+['Dining','A table for five sits by the new front window, with two stools at the island. The big table for guests could go in the lounge.'],
+['Store and toilet','The old kitchen is a walk-in store straight off the new one, with tall cupboards, a stacked washer and dryer and a sink. You reach the toilet through it.'],
+['Toilet waste','The toilet backs onto the rear wall, directly under the one upstairs, so a full-size waste pipe can go straight out through the wall and join the existing one. The plan doesn’t show the pipe or the drains: look for the soil pipe and a manhole outside the back wall.'],
+['Building work','No walls come out. The jobs are one new 76cm doorway from the hall, blocking the garage door with a wall and window, two light partitions for the toilet, blocking the door between the old kitchen and lounge, and insulating the garage. The hall wall is probably load-bearing, so the doorway needs a lintel and an engineer’s check. Converting a garage needs building control approval, and maybe planning permission.'],
+['Toilet window','One toilet partition meets the old kitchen window about 25cm from its edge. Fit it to a window bar if there’s one there, or change that window.']]},
 foot:'Traced from the estate agent’s plan at its printed room sizes, so allow about 5 to 10cm of error and measure before you buy or build. Furniture sizes are typical ones. Radiators, sockets, drains and floor levels aren’t on the plan, and garage floors are often lower than the house. Notes on which walls are load-bearing are guesses from the plan: have a structural engineer check before any wall is touched. Changes save in this browser.',
 sun:{lat:51.75,lon:-1.26,own:{na:194,set:1,blk:{},price:'',area:114.2}},
-win:l=>{const c=l==='C',kd=[[95,611,324,259],[419,626,14,221],[433,570,217,277]],lv=[[664,570,250,605],[576,953,88,222]],k=c?'Kitchen and dining':'Kitchen';
+win:l=>{if(l==='D'||l==='E'){const g=[[95,611,324,555]],v=[[664,570,250,605],[576,953,88,222]],G=l==='E'?'Kitchen and dining':'Living room',V=l==='E'?'Living room':'Kitchen and dining';return[['k1',475,555,590,555,0,-1,'Store and toilet',12,[[433,570,217,277]]],['k2',104,597,197,597,0,-1,G,28,g],['s1',130,1180,277,1180,0,1,G,14,g],['l1',720,555,858,555,0,-1,V,12,v],['l2',623,1189,854,1189,0,1,V,14,v],...HOUSE.win('A').slice(4)]}
+const c=l==='C',kd=[[95,611,324,259],[419,626,14,221],[433,570,217,277]],lv=[[664,570,250,605],[576,953,88,222]],k=c?'Kitchen and dining':'Kitchen';
 return[['k1',475,555,590,555,0,-1,k,12,c?kd:[kd[2]]],['k2',104,597,197,597,0,-1,c?k:'Garage',28,c?kd:[[95,611,324,555]]],['l1',720,555,858,555,0,-1,'Living room',12,lv],['l2',623,1189,854,1189,0,1,'Living room',14,lv],
 ...(c?[['s1',130,1180,277,1180,0,1,'Study',14,[[95,880,214,286]]]]:[]),['o1',433,287,433,380,1,0,c?'Bike store':'Outbuilding',12,[[239,218,180,231]]],
 ['m1',1109,597,1219,597,0,-1,'Bedroom 1',8,[[1063,611,323,c?389:555]]],['m2',1118,1180,1266,1180,0,1,c?'En-suite':'Bedroom 1',8,[[1063,c?1010:611,323,c?156:555]]],
@@ -259,13 +296,13 @@ C:[['Kitchen',760,212],['Dining room',628,447],['Toilet',868,498],['Utility',858
 
 let n=1;const mk=l=>L[l].map(([t,x,y,r,cw,cd])=>{const w=cw||T[t][1],d=cd||T[t][2],s=r%2;return{i:n++,t,x:x+(s?d:w)*K/2,y:y+(s?w:d)*K/2,r,w,d}});
 const DX=()=>HOUSE?structuredClone(HOUSE.dx):({A:{fit:1,nod:[]},B:{fit:1,nod:[]},C:{fit:0,nod:[0,1]}});
-const HID=HOUSE?HOUSE.id:'',KB=HOUSE?HOUSE.KB:[1000,150,722],KD=HOUSE?HOUSE.KD:[0,1,2,4],AT=HOUSE?HOUSE.at:{f:[1210,600],g:[660,840],k:[645,375],w:[800,480]},
+const HID=HOUSE?HOUSE.id:'',KV=()=>HOUSE?HOUSE.kv[S.l]||HOUSE.kv.A:{kb:[0,1000,150,722]},inK=o=>{const b=KV().kb;return o.x>b[0]&&o.x<b[1]&&o.y>b[2]&&o.y<b[3]},KD=HOUSE?HOUSE.KD:[0,1,2,4],AT=HOUSE?HOUSE.at:{f:[1210,600],g:[660,840],k:[645,375],w:[800,480]},
 // what this layout adds to or takes from the shared shell
 EX=()=>HOUSE?.only[S.l]||{w:[],g:[],d:[],x:[]},WL=()=>[...W,...EX().w],GL=()=>[...G,...EX().g],FL=()=>HOUSE?HOUSE.F[S.l]||HOUSE.F.A:F1,noD=i=>X0().nod.includes(i)||EX().d.includes(i);
-let S={pp:1,h:HID,l:'C',v:'2',f:HOUSE?'g':'k',it:{A:mk('A'),B:mk('B'),C:mk('C')},x:DX()},sel=0,sw=null,hist=[];
+let S={pp:1,h:HID,l:'C',v:'2',f:HOUSE?'g':'k',it:Object.fromEntries(Object.keys(L).map(l=>[l,mk(l)])),x:DX()},sel=0,sw=null,hist=[];
 const KEY='house-planner-1'+(HID&&'-'+HID),good=s=>s&&(s.h||'')===HID&&s.it&&['A','B'].every(l=>Array.isArray(s.it[l])&&s.it[l].every(o=>T[o.t]));
 // saves from before the kitchen view have no layout C: keep their A and B, and open on the new layout
-const load=s=>{if(!good(s))return;const c=Array.isArray(s.it.C)&&s.it.C.every(o=>T[o.t]);S={...S,...s,it:{A:s.it.A,B:s.it.B,C:c?s.it.C:[]},x:{...DX(),...s.x}};n=1+Math.max(0,...Object.values(S.it).flat().map(o=>o.i));if(!s.pp)for(const l of'ABC')if(S.it[l].length&&!S.it[l].some(o=>o.t==='person'))S.it[l].push({...mk(l).find(o=>o.t==='person'),i:n++});S.pp=1;if(!c){S.it.C=mk('C');S.l='C';S.f='k'}};
+const load=s=>{if(!good(s))return;const c=Array.isArray(s.it.C)&&s.it.C.every(o=>T[o.t]);S={...S,...s,it:{...S.it,A:s.it.A,B:s.it.B,C:c?s.it.C:[],...Object.fromEntries(Object.keys(L).slice(3).filter(l=>Array.isArray(s.it[l])&&s.it[l].every(o=>T[o.t])).map(l=>[l,s.it[l]]))},x:{...DX(),...s.x}};n=1+Math.max(0,...Object.values(S.it).flat().map(o=>o.i));if(!s.pp)for(const l of'ABC')if(S.it[l].length&&!S.it[l].some(o=>o.t==='person'))S.it[l].push({...mk(l).find(o=>o.t==='person'),i:n++});S.pp=1;if(!c){S.it.C=mk('C');S.l='C';S.f='k'}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const its=()=>S.it[S.l],cur=()=>its().find(o=>o.i===sel);
@@ -329,7 +366,7 @@ case'bike':return q(x,y,w,d,'rgba(0,0,0,0)',0)+q(x,-3,66,6,'#22252b',3)+q(-x-66,
 default:return b+q(x+4,y+4,w-8,d-8,sh,2)}};
 const TXT={sofa3:'Sofa',sofa2:'Sofa',sofabed:'Sofa bed',corner:'Sofa',king:'King',double:'Double',small:'Small double',single:'Single',dining:'Table',island:'Island',desk:'Desk 175',ward:'Wardrobe',tv:'55" TV',isl:'Island',bar:'Bar',islh:'',isls:'',fridge:'Fridge',usf:'Fridge',oven:'Oven',larder:'Tall',dishw:'Dish'};
 const VB=HOUSE?HOUSE.VB:{g:[475,6,480,1036],f:[1052,398,480,646],b:[475,6,1057,1036],k:[478,146,486,592]};
-const inF=o=>S.f==='b'||(S.f==='k'?o.x<KB[0]&&o.y>KB[1]&&o.y<KB[2]:(S.f==='g')===(o.x<1000));
+const vbf=()=>S.f==='k'&&HOUSE?KV().vb:VB[S.f],inF=o=>S.f==='b'||(S.f==='k'?inK(o):(S.f==='g')===(o.x<1000));
 const base=()=>{let h=FL().map(f=>q(f[0],f[1],f[2],f[3],f[4],0)).join('')+BAY.map(b=>`<polygon points="${b.join(' ')}" fill="#ecd2ad"/><polyline points="${b.join(' ')}" fill="none" stroke="#2a1319" stroke-width="13"/><polyline points="${b.join(' ')}" fill="none" stroke="#bfe0ee" stroke-width="7"/>`).join('');
 if(HOUSE)for(const[x,y,w,d]of HOUSE.stairs){for(let v=y+23;v<y+d;v+=23)h+=`<path d="M${x} ${v}H${x+w}" stroke="#8a714f" stroke-width="1.5"/>`;h+=q(x,y,w,d,'none',0,'stroke="#8a714f" stroke-width="1.5"')}else{for(let y=778;y<898;y+=17)h+=`<path d="M863 ${y}H929" stroke="#8a714f" stroke-width="1.5"/>`;h+='<path d="M863 763V898H929" fill="none" stroke="#8a714f" stroke-width="1.5"/>';
 for(let y=695;y<790;y+=19)h+=`<path d="M1441 ${y}H1505" stroke="#8a714f" stroke-width="1.5"/>`;h+='<path d="M1441 695L1475 630M1441 695L1505 652" stroke="#8a714f" stroke-width="1.5"/>'}
@@ -340,14 +377,14 @@ const lab=o=>TXT[o.t]?`<text x="${o.x}" y="${o.y+5}" ${o.t==='desk'?`dx="0" dy="
 const svg=$('plan');
 const WI=HOUSE?HOUSE.WI:{3:['Study and kitchen wall',1],4:['Study and kitchen wall',1],8:['Back wall',2],12:['Galley side wall',1],13:['Wall between middle and front rooms',1],14:['Left cupboard wall',0],15:['Right cupboard wall',0],16:['Wall by the stairs',3]};
 const WT=['Probably a light wall, but have it checked for pipes, cables and anything resting on it.','Likely load-bearing: it lines up with walls upstairs. Any opening needs a structural engineer, a beam or lintel, and building control approval.','Outside wall, so it will be load-bearing. A new opening needs a structural engineer and building control approval.','Close to the stairs, so it may support them and help protect your fire escape. Ask an engineer and building control first.'];
-const targets=()=>S.f!=='k'?'':Object.keys(WI).map(i=>{const w=W[i],p=Math.max(0,(14-Math.min(w[2],w[3]))/2),vt=w[3]>w[2];return cutAll(w,its().filter(isCut).map(box)).length?`<g class="wall" tabindex="0" role="button" data-w="${i}" aria-label="${WI[i][0]}">${q(w[0]-(vt?p:0),w[1]-(vt?0:p),w[2]+(vt?2*p:0),w[3]+(vt?0:2*p),sw==='w'+i?'rgba(19,70,216,.55)':'rgba(0,0,0,0)',0)}</g>`:''}).join('')
+const targets=()=>{if(HOUSE)[BR[0],BR[1]]=KV().bar;return S.f!=='k'?'':Object.keys(WI).map(i=>{const w=W[i],p=Math.max(0,(14-Math.min(w[2],w[3]))/2),vt=w[3]>w[2];return cutAll(w,its().filter(isCut).map(box)).length?`<g class="wall" tabindex="0" role="button" data-w="${i}" aria-label="${WI[i][0]}">${q(w[0]-(vt?p:0),w[1]-(vt?0:p),w[2]+(vt?2*p:0),w[3]+(vt?0:2*p),sw==='w'+i?'rgba(19,70,216,.55)':'rgba(0,0,0,0)',0)}</g>`:''}).join('')
  +D.map((d,i)=>!KD.includes(i)||noD(i)?'':`<g class="wall" tabindex="0" role="button" data-d="${i}" aria-label="Existing door">${q(Math.min(d[0],d[2],d[4]),Math.min(d[1],d[3],d[5]),Math.abs(d[2]-d[0])||Math.abs(d[4]-d[0]),Math.abs(d[3]-d[1])||Math.abs(d[5]-d[1]),sw==='d'+i?'rgba(19,70,216,.35)':'rgba(0,0,0,0)',0)}</g>`).join('')
- +`<path d="M${BR[0]} ${BR[1]}h${100*K}m${-100*K} -5v10m${100*K} -10v10" stroke="#1346d8" stroke-width="2"/><text x="${BR[0]+50*K}" y="${BR[1]-6}" font-size="13" font-weight="700" text-anchor="middle" fill="#1346d8" stroke="#fff" stroke-width="4" paint-order="stroke">1m</text>`,BR=HOUSE?HOUSE.bar:[860,730];
+ +`<path d="M${BR[0]} ${BR[1]}h${100*K}m${-100*K} -5v10m${100*K} -10v10" stroke="#1346d8" stroke-width="2"/><text x="${BR[0]+50*K}" y="${BR[1]-6}" font-size="13" font-weight="700" text-anchor="middle" fill="#1346d8" stroke="#fff" stroke-width="4" paint-order="stroke">1m</text>`},BR=HOUSE?[0,0]:[860,730];
 const STR=['stud','opening','slide','door','isl','island','islh','isls','bar','top','cnr'];
 const ends=o=>{const v=rotv(o.w*K/2,0,o.r);return[[o.x-v[0],o.y-v[1]],[o.x+v[0],o.y+v[1]]]};
 const handles=()=>{const o=cur();return o&&inF(o)&&STR.includes(o.t)?ends(o).map((p,i)=>`<circle data-h="${i}" cx="${p[0]}" cy="${p[1]}" r="8" fill="#fff" stroke="#1346d8" stroke-width="3" style="cursor:pointer;touch-action:none"/>`).join(''):''};
 const rank=o=>o.t==='rug'?0:o.t==='person'?2.5:kind(o)===1?1:kind(o)===3?3:kind(o)===2?4:2;
-const paint=()=>{calc();const v=VB[S.f];svg.setAttribute('viewBox',v.join(' '));
+const paint=()=>{calc();const v=vbf();svg.setAttribute('viewBox',v.join(' '));
  const a=[...its()].sort((p,r)=>rank(p)-rank(r));
  svg.innerHTML=base()+(HOUSE&&S.f!=='b'?q(S.f==='f'?-2000:988,-2000,S.f==='f'?3000:3000,5000,'#fffdfb',0):'')+targets()+a.filter(inF).map(o=>{const c=clash(o),b=box(o),s=o.i===sel;return`<g class="item" tabindex="0" role="button" aria-label="${T[o.t][0].replace(/"/g,' inch')}${c?', '+c:''}" data-i="${o.i}"><g transform="translate(${o.x} ${o.y}) rotate(${o.r*90}) scale(${K})">${draw(o)}</g>${lab(o)}${s||c?`<rect x="${b[0]-2}" y="${b[1]-2}" width="${b[2]+4}" height="${b[3]+4}" rx="4" fill="none" stroke="${c?'#e0002d':'#1346d8'}" stroke-width="3" ${c&&!s?'stroke-dasharray="6 4"':''}/>`:''}</g>`}).join('')
  +[...R.filter(q=>S.l!=='C'||q[0]!=='Kitchen and dining'),...NAMES[S.l]].map(([t,x,y])=>`<text x="${x}" y="${y}" font-size="15" font-weight="700" text-anchor="middle" fill="#2a1319" stroke="#f1dfc2" stroke-width="3" paint-order="stroke" pointer-events="none">${t}</text>`).join('')+gapLines()+handles()};
@@ -355,7 +392,7 @@ const gapLines=()=>{const o=cur();if(!o||!inF(o))return'';const b=box(o),g=gaps(
  return[[mx,b[1],0,-1],[b[0]+b[2],my,1,0],[mx,b[1]+b[3],0,1],[b[0],my,-1,0]].map(([x,y,dx,dy],i)=>{const v=g[i];if(v<4||v>900)return'';const ex=x+dx*v,ey=y+dy*v,t=Math.round(v/K);
  return`<g pointer-events="none"><path d="M${x} ${y}L${ex} ${ey}" stroke="#1346d8" stroke-width="2"/><text x="${(x+ex)/2}" y="${(y+ey)/2+5}" font-size="15" font-weight="700" text-anchor="middle" fill="#1346d8" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text></g>`}).join('')};
 const hobs=['hob','hobo','range','islh'],ISL=['island','isl','islh','isls'];
-const check=()=>{const a=its().filter(o=>o.x<KB[0]&&o.y>KB[1]&&o.y<KB[2]),li=[],add=(ok,t)=>li.push([ok,t]),f=(...t)=>a.find(o=>t.includes(o.t)),dst=(p,r)=>Math.hypot(p.x-r.x,p.y-r.y)/K/100;
+const check=()=>{const a=its().filter(inK),li=[],add=(ok,t)=>li.push([ok,t]),f=(...t)=>a.find(o=>t.includes(o.t)),dst=(p,r)=>Math.hypot(p.x-r.x,p.y-r.y)/K/100;
  if(X0().fit){return[[1,'This layout still has the old kitchen in place. Strip it out to design your own, or start from the New kitchen layout.']]}
  const h=f(...hobs),s=f('isls','sink'),fr=f('fridge','usf'),miss=[[s,'sink'],[h,'hob'],[f('oven','hobo','range'),'oven'],[fr,'fridge'],[f('dishw'),'dishwasher']].filter(m=>!m[0]).map(m=>m[1]);
  add(!miss.length,miss.length?'Not added yet: '+miss.join(', ')+'.':'Sink, hob, oven, fridge and dishwasher are all in.');
@@ -402,7 +439,7 @@ for(const[k,p]of[['iw','w'],['id','d']])$(k).onchange=e=>{const v=Math.round(+e.
 $('reset').onclick=()=>{push();S.it[S.l]=mk(S.l);S.x[S.l]=DX()[S.l];sel=0;sw=null;all()};
 for(const b of document.querySelectorAll('[data-l],[data-v],[data-f]'))b.onclick=()=>{const d=b.dataset;sw=null;if(d.l){S.l=d.l;sel=0}if(d.v)S.v=d.v;if(d.f){S.f=d.f;if(cur()&&!inF(cur()))sel=0}all()};
 let pk='';const palette=()=>{const k=S.f==='k'?'k':'f';if(pk===k)return;pk=k;$('pal').innerHTML=(k==='k'?PK:PF).map(([h,l])=>`<h2>${h}</h2><div>${l.map(t=>`<button data-t="${t}">${T[t][0]}</button>`).join('')}</div>`).join('')};
-$('pal').onclick=e=>{const t=e.target.dataset.t;if(!t)return;push();const at=AT[S.f==='f'?'f':S.f!=='k'?'g':kind({t})===3?'w':'k'],o={i:n++,t,x:at[0],y:at[1],r:0,w:T[t][1],d:T[t][2]};sw=null;its().push(o);sel=o.i;S.v='2';all();svg.scrollIntoView({block:'nearest'})};
+$('pal').onclick=e=>{const t=e.target.dataset.t;if(!t)return;push();const at=S.f==='k'&&HOUSE?KV()[kind({t})===3?'w':'k']:AT[S.f==='f'?'f':S.f!=='k'?'g':kind({t})===3?'w':'k'],o={i:n++,t,x:at[0],y:at[1],r:0,w:T[t][1],d:T[t][2]};sw=null;its().push(o);sel=o.i;S.v='2';all();svg.scrollIntoView({block:'nearest'})};
 
 // 3D
 const js=u=>new Promise((y,x)=>{const s=document.createElement('script');s.src=u;s.onload=y;s.onerror=x;document.head.append(s)});
@@ -458,22 +495,22 @@ const build3=()=>{const{sc}=V;if(V.gr){sc.remove(V.gr);V.gr.traverse(m=>{m.geome
   for(let i=0;i<3;i++){const[p,t]=[b[i],b[i+1]],l=Math.hypot(t[0]-p[0],t[1]-p[1]),k=new THREE.Group();k.position.set((p[0]+t[0])/2-ox,0,(p[1]+t[1])/2-oy);k.rotation.y=-Math.atan2(t[1]-p[1],t[0]-p[0]);add(k,0,28,4,l+6,68,9,'#fbf3ee');add(k,0,84,4,l+6,45,9,'#a8d5e8',.45);g.add(k)}}
  for(const o of its()){if(!see(o.x)||(isS(o)&&o.t!=='door'))continue;const k=new THREE.Group();k.position.set(o.x-ox,0,o.y-oy);k.rotation.y=-o.r*Math.PI/2;k.scale.setScalar(K);if(o.t==='person')figure(k,o);else for(const p of parts(o))add(k,...p);g.add(k)}
  sc.add(g);
- if(V.f!==S.f){V.f=S.f;const v=VB[S.f],cx=v[0]+v[2]/2-ox,cz=v[1]+v[3]/2-oy;fit();const a=V.cam.aspect,D0=Math.max(v[3]*1.42,v[2]*1.75/a);V.ct.target.set(cx,0,cz+v[3]*.06);V.cam.position.set(cx-D0*.28,D0*1.02,cz+D0*.62);V.ct.update()}
+ const vk=S.f==='k'?'k'+vbf():S.f;if(V.f!==vk){V.f=vk;const v=vbf(),cx=v[0]+v[2]/2-ox,cz=v[1]+v[3]/2-oy;fit();const a=V.cam.aspect,D0=Math.max(v[3]*1.42,v[2]*1.75/a);V.ct.target.set(cx,0,cz+v[3]*.06);V.cam.position.set(cx-D0*.28,D0*1.02,cz+D0*.62);V.ct.update()}
  V.go()};
 const show3=()=>{if(V){fit();build3();return}if(loading)return;$('three').innerHTML='<p>Loading the 3D view…</p>';loading=init3().then(()=>S.v==='3'&&build3()).catch(()=>{loading=null;V=null;$('three').innerHTML='<p>The 3D view couldn’t load on this device. The 2D plan still works.</p>'})};
 $('code').onclick=()=>{$('codebox').hidden=!$('codebox').hidden;$('codet').value=JSON.stringify(S);$('cmsg').textContent=''};
 $('ccopy').onclick=()=>{$('codet').select();navigator.clipboard.writeText($('codet').value).then(()=>$('cmsg').textContent='Copied.',()=>$('cmsg').textContent='Select the text and copy it by hand.')};
 const num=v=>typeof v==='number'&&isFinite(v),okO=o=>o&&Object.hasOwn(T,o.t)&&['i','x','y','r','w','d'].every(k=>num(o[k]))&&[0,1,2,3].includes(o.r);
 $('cload').onclick=()=>{try{const v=JSON.parse($('codet').value);if(!v||!v.it)throw 0;if((v.h||'')!==HID){$('cmsg').textContent='That code is for the other house. Switch house at the top, then load it there.';return}if(!['A','B','C'].every(l=>Array.isArray(v.it[l])&&v.it[l].every(okO)))throw 0;
- const x=DX();for(const l of'ABC'){const q=v.x&&v.x[l];if(q)x[l]={fit:q.fit?1:0,nod:Array.isArray(q.nod)?q.nod.filter(num):[]}}
- load({h:HID,l:['A','B','C'].includes(v.l)?v.l:'C',v:'2',f:['k','g','f','b'].includes(v.f)?v.f:'k',it:v.it,x,pp:v.pp?1:0});sel=0;sw=null;hist=[];all();$('cmsg').textContent='Loaded.'}catch(e){$('cmsg').textContent='That code isn’t complete. Copy all of it and try again.'}};
-if(HOUSE){document.title='Saxon Way: house planner';$('lB').remove();$('lA').textContent=HOUSE.btn.A;$('lC').textContent=HOUSE.btn.C;$('foot').textContent=HOUSE.foot}
+ if(Object.keys(L).slice(3).some(l=>v.it[l]&&!(Array.isArray(v.it[l])&&v.it[l].every(okO))))throw 0;const x=DX();for(const l in L){const q=v.x&&v.x[l];if(q)x[l]={fit:q.fit?1:0,nod:Array.isArray(q.nod)?q.nod.filter(num):[]}}
+ load({h:HID,l:Object.hasOwn(L,v.l)?v.l:'C',v:'2',f:['k','g','f','b'].includes(v.f)?v.f:'k',it:v.it,x,pp:v.pp?1:0});sel=0;sw=null;hist=[];all();$('cmsg').textContent='Loaded.'}catch(e){$('cmsg').textContent='That code isn’t complete. Copy all of it and try again.'}};
+if(HOUSE){document.title='Saxon Way: house planner';$('lB').remove();$('lA').textContent=HOUSE.btn.A;for(const l of'CDE'){$('l'+l).textContent=HOUSE.btn[l];$('l'+l).hidden=false}$('foot').textContent=HOUSE.foot}else{$('lD').remove();$('lE').remove()}
 $(HOUSE?'h2':'h1').setAttribute('aria-current','page');
 window.HP={layout:()=>S.l,art:()=>{calc();return base()+[...its()].sort((p,q)=>rank(p)-rank(q)).map(o=>`<g transform="translate(${o.x} ${o.y}) rotate(${o.r*90}) scale(${K})">${draw(o)}</g>`).join('')}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,sel,hist}));
 const start=d=>{if(good(d?.S)){load(d.S);sel=d.sel||0;hist=d.hist||[]}all()};
 hot?.ready?hot.ready(start):start(hot?.data??{});
-window.__t={S:()=>S,check,clash:()=>['A','B','C'].map(l=>{const k=S.l;S.l=l;calc();const r=its().map(o=>[o.t,Math.round(o.x),Math.round(o.y),clash(o)]).filter(a=>a[3]);S.l=k;calc();return r})};
+window.__t={S:()=>S,check,clash:()=>Object.keys(L).map(l=>{const k=S.l;S.l=l;calc();const r=its().map(o=>[o.t,Math.round(o.x),Math.round(o.y),clash(o)]).filter(a=>a[3]);S.l=k;calc();return r})};
 }
 </script>
 <script>

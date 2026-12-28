@@ -11,7 +11,7 @@ Site: https://rw588.github.io/house-planner/
 There are two houses, switched at the top of the page:
 
 - **First house:** https://rw588.github.io/house-planner/
-- **Saxon Way:** https://rw588.github.io/house-planner/?house=saxon-way, as it is now and with the garage turned into living space.
+- **Saxon Way:** https://rw588.github.io/house-planner/?house=saxon-way, as it is now and with three options for using it better.
 
 Layouts and uploaded pictures are saved only in the visitor's own browser. Nothing is sent to a server.
 
